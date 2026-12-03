@@ -1,8 +1,14 @@
 .env
+datasets/*.json.gz
+datasets/*.csv.gz
+datasets/oxides_features_*.csv
 data/
-*.csv
-!results/*.csv
+models/
 *.joblib
 *.pkl
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/

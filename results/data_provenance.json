@@ -1,0 +1,94 @@
+{
+  "mp_db_version": "2026.09.28",
+  "fetched_at_utc": "2026-12-03T04:20:14+00:00",
+  "versions": {
+    "mp-api": "0.47.2",
+    "pymatgen": "2026.10.24",
+    "pandas": "2.3.3",
+    "numpy": "2.5.4"
+  },
+  "query": {
+    "elements": [
+      "O"
+    ],
+    "energy_above_hull": [
+      0,
+      0.1
+    ],
+    "deprecated": false
+  },
+  "config": {
+    "cr_toxic_ox_threshold": 4.5,
+    "max_sites_bva": 120,
+    "non_oxide_anions": [
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "H",
+      "I",
+      "N",
+      "P",
+      "S"
+    ],
+    "noble_gases": [
+      "Ar",
+      "He",
+      "Kr",
+      "Ne",
+      "Xe"
+    ],
+    "toxic_elements": [
+      "As",
+      "Be",
+      "Cd",
+      "Hg",
+      "Os",
+      "Pb",
+      "Sb",
+      "Se",
+      "Te",
+      "Tl"
+    ],
+    "radioactive": [
+      "Pm",
+      "Tc"
+    ],
+    "min_radioactive_z": 84,
+    "caution_elements": [
+      "Ba",
+      "Co",
+      "Ni"
+    ],
+    "scarce_elements": [
+      "Ir",
+      "Ru"
+    ],
+    "tier_score": {
+      "clean": 1.0,
+      "caution_Ni_Co_Ba": 0.7,
+      "scarce_Ru_Ir": 0.5,
+      "caution_and_scarce": 0.35,
+      "banned": 0.0
+    }
+  },
+  "counts": {
+    "documents": 50959,
+    "skipped": {
+      "ordering=Unknown": 3227,
+      "elemental substance": 11
+    },
+    "raw_records": 47721,
+    "unique_compositions": 31282,
+    "nontoxic": 25128,
+    "noble_gas_flagged": 20,
+    "ml_scope": 13048,
+    "label_anomalies": 121,
+    "ordering_ml": {
+      "FM": 6186,
+      "NM": 5296,
+      "FiM": 842,
+      "AFM": 724
+    }
+  }
+}

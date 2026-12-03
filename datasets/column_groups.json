@@ -1,0 +1,46 @@
+{
+  "id": [
+    "material_id",
+    "formula",
+    "reduced_formula",
+    "chemsys"
+  ],
+  "label_never_feature": [
+    "ordering",
+    "target_any_magnetic",
+    "target_ferro",
+    "total_magnetization",
+    "total_magnetization_per_fu",
+    "is_label_anomaly",
+    "n_distinct_orderings"
+  ],
+  "dft_derived_not_feature": [
+    "energy_above_hull",
+    "is_stable"
+  ],
+  "symmetry_for_leakage_test": [
+    "spacegroup_symbol",
+    "spacegroup_number",
+    "crystal_system"
+  ],
+  "scope_and_toxicity_flags": [
+    "is_pure_oxide",
+    "is_nontoxic",
+    "include_in_ml",
+    "has_banned_element",
+    "has_noble_gas",
+    "has_cr",
+    "cr_excluded",
+    "cr_max_ox_state",
+    "cr_best_guess_ox_state",
+    "ox_method",
+    "has_caution_element",
+    "has_scarce_element",
+    "element_risk_tier",
+    "element_practicality_score",
+    "has_mag_candidate_element",
+    "has_open_shell_ion",
+    "n_polymorphs",
+    "nsites"
+  ]
+}
