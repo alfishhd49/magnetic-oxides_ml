@@ -1,0 +1,40 @@
+flag_id,test,value,threshold,triggered,role
+F1,A5 vs A1 | Logistic Regression | roc_auc,0.005779888672064715,"> max(2*std_ref, 0.01) = 0.0198",False,red_flag
+F1,A5 vs A1 | Logistic Regression | auc_fm_vs_afm_open_shell,0.040544963596885954,"> max(2*std_ref, 0.01) = 0.0245",True,red_flag
+F1,A5 vs A1 | Random Forest | roc_auc,1.4699390191075245e-05,"> max(2*std_ref, 0.01) = 0.0100",False,red_flag
+F1,A5 vs A1 | Random Forest | auc_fm_vs_afm_open_shell,0.0035427233713076767,"> max(2*std_ref, 0.01) = 0.0157",False,red_flag
+F1,A6 vs A3 | Logistic Regression | roc_auc,0.004124885871583728,"> max(2*std_ref, 0.01) = 0.0194",False,red_flag
+F1,A6 vs A3 | Logistic Regression | auc_fm_vs_afm_open_shell,0.028019514540481703,"> max(2*std_ref, 0.01) = 0.0364",False,red_flag
+F1,A6 vs A3 | Random Forest | roc_auc,-0.0005830886691926773,"> max(2*std_ref, 0.01) = 0.0100",False,red_flag
+F1,A6 vs A3 | Random Forest | auc_fm_vs_afm_open_shell,-0.0018675171779438892,"> max(2*std_ref, 0.01) = 0.0195",False,red_flag
+F1,A8 vs A1 | Logistic Regression | roc_auc,0.004852628860499686,"> max(2*std_ref, 0.01) = 0.0198",False,red_flag
+F1,A8 vs A1 | Logistic Regression | auc_fm_vs_afm_open_shell,0.023371033497469607,"> max(2*std_ref, 0.01) = 0.0245",False,red_flag
+F1,A8 vs A1 | Random Forest | roc_auc,0.007574569755074067,"> max(2*std_ref, 0.01) = 0.0100",False,red_flag
+F1,A8 vs A1 | Random Forest | auc_fm_vs_afm_open_shell,0.04875038195396959,"> max(2*std_ref, 0.01) = 0.0157",True,red_flag
+F2,"A4 | Logistic Regression | auc_fm_vs_afm_open_shell (CI=[0.5776, 0.6245])",0.6016670172864905,ci_low>0.55 or auc>0.6105,True,red_flag
+F2,"A4 | Random Forest | auc_fm_vs_afm_open_shell (CI=[0.5785, 0.6258])",0.6026640840783671,ci_low>0.55 or auc>0.6105,True,red_flag
+F2,"A7 | Logistic Regression | auc_fm_vs_afm_open_shell (CI=[0.5607, 0.6114])",0.5845371058426594,ci_low>0.55 or auc>0.6105,True,red_flag
+F2,"A7 | Random Forest | auc_fm_vs_afm_open_shell (CI=[0.7240, 0.7620])",0.7428712524006793,ci_low>0.55 or auc>0.6105,True,red_flag
+F3,"RF OOF A6-A3 | Cubic (n_afm=43, n_chemsys=529)",-0.014653420636712489,|diff|>0.05 & 0 not in 95% CI,False,red_flag
+F3,"RF OOF A6-A3 | Monoclinic (n_afm=248, n_chemsys=1425)",-0.00882934332776053,|diff|>0.05 & 0 not in 95% CI,False,red_flag
+F3,"RF OOF A6-A3 | Orthorhombic (n_afm=149, n_chemsys=961)",-0.0022030816947749,|diff|>0.05 & 0 not in 95% CI,False,red_flag
+F3,"RF OOF A6-A3 | Tetragonal (n_afm=83, n_chemsys=485)",1.1409273457330116e-05,|diff|>0.05 & 0 not in 95% CI,False,red_flag
+F3,"RF OOF A6-A3 | Triclinic (n_afm=110, n_chemsys=716)",0.013316855558234919,|diff|>0.05 & 0 not in 95% CI,False,red_flag
+F3,"RF OOF A6-A3 | Trigonal (n_afm=78, n_chemsys=470)",-0.0034856515303443025,|diff|>0.05 & 0 not in 95% CI,False,red_flag
+F3b,"RF within-Cubic A3-A1 red_flag check (n_afm=43, n_chemsys=972, auc_A3=0.7730)",0.04174757281553387,(diff<-0.05 & ci_high<0) or auc_A3<0.55,False,red_flag
+F3b,"RF within-Cubic A3-A1 validation gain (n_afm=43, n_chemsys=972)",0.04174757281553387,diff>0.05 & ci_low>0,False,validation
+F3b,"RF within-Monoclinic A3-A1 red_flag check (n_afm=248, n_chemsys=2501, auc_A3=0.7190)",0.029777729054183744,(diff<-0.05 & ci_high<0) or auc_A3<0.55,False,red_flag
+F3b,"RF within-Monoclinic A3-A1 validation gain (n_afm=248, n_chemsys=2501)",0.029777729054183744,diff>0.05 & ci_low>0,False,validation
+F3b,"RF within-Orthorhombic A3-A1 red_flag check (n_afm=149, n_chemsys=1891, auc_A3=0.6958)",0.016859731019704616,(diff<-0.05 & ci_high<0) or auc_A3<0.55,False,red_flag
+F3b,"RF within-Orthorhombic A3-A1 validation gain (n_afm=149, n_chemsys=1891)",0.016859731019704616,diff>0.05 & ci_low>0,False,validation
+F3b,"RF within-Tetragonal A3-A1 red_flag check (n_afm=83, n_chemsys=932, auc_A3=0.6703)",0.026800383351588186,(diff<-0.05 & ci_high<0) or auc_A3<0.55,False,red_flag
+F3b,"RF within-Tetragonal A3-A1 validation gain (n_afm=83, n_chemsys=932)",0.026800383351588186,diff>0.05 & ci_low>0,False,validation
+F3b,"RF within-Triclinic A3-A1 red_flag check (n_afm=110, n_chemsys=1138, auc_A3=0.7222)",0.01222269110200147,(diff<-0.05 & ci_high<0) or auc_A3<0.55,False,red_flag
+F3b,"RF within-Triclinic A3-A1 validation gain (n_afm=110, n_chemsys=1138)",0.01222269110200147,diff>0.05 & ci_low>0,False,validation
+F3b,"RF within-Trigonal A3-A1 red_flag check (n_afm=78, n_chemsys=932, auc_A3=0.6698)",0.022083751134030383,(diff<-0.05 & ci_high<0) or auc_A3<0.55,False,red_flag
+F3b,"RF within-Trigonal A3-A1 validation gain (n_afm=78, n_chemsys=932)",0.022083751134030383,diff>0.05 & ci_low>0,False,validation
+F4,"RF A6 group=S | roc_auc (rank=4, leader=Other_Magpie:0.2417)",0.0015652634392941823,rank==1 or drop>=0.50*leader,False,red_flag
+F4,"RF A6 group=S | auc_fm_vs_afm_open_shell (rank=4, leader=Other_Magpie:0.2149)",0.00850528624871099,rank==1 or drop>=0.50*leader,False,red_flag
+F4,"RF A8 group=E | roc_auc (rank=3, leader=Other_Magpie:0.2953)",0.018149417394730888,rank==1 or drop>=0.50*leader,False,red_flag
+F4,"RF A8 group=E | auc_fm_vs_afm_open_shell (rank=2, leader=Other_Magpie:0.2509)",0.09423113198160275,rank==1 or drop>=0.50*leader,False,red_flag
+D1,"RF on Block G NaN indicators only (open_shell_mag_mask, CI=[0.4985, 0.5468])",0.5227966543669765,> 0.55,False,red_flag

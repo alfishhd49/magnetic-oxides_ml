@@ -1,0 +1,419 @@
+method,ablation,metric,feature_or_group,importance_mean,importance_std,rank_within_ablation,note
+permutation_group,A6,roc_auc,Other_Magpie,0.2416861153924541,0.005840337248509488,1,5_folds_x_5_repeats
+permutation_group,A6,roc_auc,G,0.04906771145327726,0.00680948254262771,2,5_folds_x_5_repeats
+permutation_group,A6,roc_auc,GSmagmom_family,0.04705082055957897,0.008765523124481743,3,5_folds_x_5_repeats
+permutation_group,A6,roc_auc,S,0.0015652634392941823,0.0004168675574019163,4,5_folds_x_5_repeats
+permutation_group,A6,auc_fm_vs_afm_open_shell,Other_Magpie,0.21486148532915603,0.009964493947337364,1,5_folds_x_5_repeats
+permutation_group,A6,auc_fm_vs_afm_open_shell,G,0.13462361064147915,0.00839184004339474,2,5_folds_x_5_repeats
+permutation_group,A6,auc_fm_vs_afm_open_shell,GSmagmom_family,0.05023716069929005,0.00604392969705779,3,5_folds_x_5_repeats
+permutation_group,A6,auc_fm_vs_afm_open_shell,S,0.00850528624871099,0.001908565030045343,4,5_folds_x_5_repeats
+permutation_group,A8,roc_auc,Other_Magpie,0.2953248688574893,0.007190538799595315,1,5_folds_x_5_repeats
+permutation_group,A8,roc_auc,GSmagmom_family,0.0671175081054299,0.007814728592993982,2,5_folds_x_5_repeats
+permutation_group,A8,roc_auc,E,0.018149417394730888,0.0006178384459465917,3,5_folds_x_5_repeats
+permutation_group,A8,auc_fm_vs_afm_open_shell,Other_Magpie,0.25085164153336104,0.011087591053471202,1,5_folds_x_5_repeats
+permutation_group,A8,auc_fm_vs_afm_open_shell,E,0.09423113198160275,0.010320069291141532,2,5_folds_x_5_repeats
+permutation_group,A8,auc_fm_vs_afm_open_shell,GSmagmom_family,0.07000360779973498,0.011412833970556967,3,5_folds_x_5_repeats
+gini_feature,A3,gini,MagpieData avg_dev GSmagmom,0.045208425180311,0.0026415796848853305,1,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean GSmagmom,0.04507032915448638,0.002125541476335818,2,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum GSmagmom,0.039515614368711593,0.0032341936427343924,3,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range GSmagmom,0.03602124464570254,0.0034400992119477127,4,reference_only_no_dominance_claim
+gini_feature,A3,gini,mm_dist_nn_mean,0.024757901269337575,0.0006941890673263799,5,reference_only_no_dominance_claim
+gini_feature,A3,gini,mm_dist_min,0.02355024893329642,0.0013289433642166045,6,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_len_min,0.01916264210731399,0.0012261847193337043,7,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NdUnfilled,0.017226429688262695,0.0019886606606131095,8,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_len_mean,0.016942156697982845,0.0005154313403195272,9,reference_only_no_dominance_claim
+gini_feature,A3,gini,mom_angle_min,0.016480583434917775,0.0025346713315350516,10,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NdValence,0.015774352803694387,0.0012795551698364584,11,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev GSvolume_pa,0.015548652606921459,0.0008144711974731463,12,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NdUnfilled,0.015456945086604565,0.0013602911402422482,13,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NdUnfilled,0.014562499229009698,0.0008686568751700424,14,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NdUnfilled,0.014202657372383303,0.0023304095431693522,15,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NpValence,0.013997732781720052,0.0017253728678923923,16,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NdValence,0.01398621955211557,0.0020799072398737344,17,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_len_max,0.01384643707728139,0.00024959563415681346,18,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NdValence,0.013739642349604323,0.0011761890384166145,19,reference_only_no_dominance_claim
+gini_feature,A3,gini,vol_per_atom,0.013067105918888582,0.001027014734721244,20,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_len_std,0.013060686916187053,0.0005577636354420629,21,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean MeltingT,0.012876640985056526,0.0006604481657341576,22,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NdValence,0.012616973315082717,0.000558687836407465,23,reference_only_no_dominance_claim
+gini_feature,A3,gini,mom_angle_mean,0.012546339672670982,0.0008593640351044682,24,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev SpaceGroupNumber,0.01154076380139024,0.0003246424822728438,25,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev Column,0.011390836357701776,0.0001389838157291857,26,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_distortion_mean,0.011384632308345886,0.0004646916777492829,27,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NpUnfilled,0.011382189198502392,0.001996436030692889,28,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NUnfilled,0.011266927292703646,0.0008967642299197372,29,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev MeltingT,0.011240433931627734,0.0005286149720404441,30,reference_only_no_dominance_claim
+gini_feature,A3,gini,mom_angle_std,0.011211799747200404,0.0006387515256259896,31,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean GSvolume_pa,0.011100281254274497,0.00023413013295345994,32,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NUnfilled,0.010972845885189136,0.0002812260377428291,33,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean SpaceGroupNumber,0.010861920585514434,0.00028195582592605744,34,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NValence,0.01079597860351369,0.000744390869169129,35,reference_only_no_dominance_claim
+gini_feature,A3,gini,mom_angle_max,0.0106192373455643,0.0004626292621551308,36,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum MeltingT,0.010540522834381501,0.0011266431054706284,37,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NUnfilled,0.010495500063292043,0.0003681341974595988,38,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev Electronegativity,0.010273075447922579,0.00027956732497742435,39,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum Number,0.01026813359048646,0.001009517061532209,40,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range MeltingT,0.010249731389438478,0.0008125362950024077,41,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean Column,0.010220216985297664,0.00028925065149594526,42,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean Electronegativity,0.010146687636262832,0.00025968113488566535,43,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NUnfilled,0.010058816269144389,0.0008463387688508928,44,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev AtomicWeight,0.009592328115730294,0.00048455097237431305,45,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev Number,0.009152237674709626,0.00019517470190328996,46,reference_only_no_dominance_claim
+gini_feature,A3,gini,density,0.009105133690278707,0.0003664066201115419,47,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev MendeleevNumber,0.00898743303893214,0.0002017527664408735,48,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range AtomicWeight,0.008978481853495526,0.0015284058940603484,49,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum AtomicWeight,0.008887631087886597,0.001064080791927763,50,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NValence,0.008857995418448105,0.00019687535860533748,51,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean CovalentRadius,0.008740866821182122,0.00027318358149066674,52,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean MendeleevNumber,0.008577598368375886,0.0002607059527123737,53,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean AtomicWeight,0.008542774203587433,0.0004051239635704808,54,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev CovalentRadius,0.008406909915773494,0.000253504808169797,55,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NpValence,0.008157598420967563,0.0004155666401380004,56,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean Number,0.008083940009940704,0.0002757193621301133,57,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range Number,0.007923752566206997,0.00025740763250563844,58,reference_only_no_dominance_claim
+gini_feature,A3,gini,mm_count_4p5_mean,0.0074010494580885365,0.000358189118051323,59,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NfUnfilled,0.007306896038731206,0.0010103127506535543,60,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NpUnfilled,0.00726528764441884,0.000623809393757681,61,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NfUnfilled,0.007213504408213953,0.0009030602732468515,62,reference_only_no_dominance_claim
+gini_feature,A3,gini,frac_o_bridging,0.006998827524139731,0.003625917826124548,63,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev Row,0.00695641400246826,0.00032192232666705217,64,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NValence,0.006685692354771952,0.0005849057274234869,65,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean Row,0.0064352237729332976,0.00026186828127576576,66,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NValence,0.005876886906169037,0.0006724293858357618,67,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_cn_mean,0.00576611446457265,0.00041234282800154017,68,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_cn_std,0.00528004962270019,0.00031131383625280796,69,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range GSvolume_pa,0.005024985489181439,0.0007214069809297347,70,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NsValence,0.005009193990720699,0.00030033071563245224,71,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NsValence,0.004999677965089247,0.0002500870974942488,72,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum GSvolume_pa,0.004999149669460041,0.0003524805193699309,73,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum CovalentRadius,0.0049568037568876976,0.000657483098500718,74,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NsUnfilled,0.004863209788043993,0.00018502012376556349,75,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range CovalentRadius,0.004691900379705792,0.0003393307110892253,76,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NsUnfilled,0.004581315147958008,0.00012732617687582302,77,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NfUnfilled,0.0041462551073540785,0.0004085426310189756,78,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum Electronegativity,0.003919416927477581,0.00030331435421856486,79,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NpUnfilled,0.00362227326683354,0.000920868724829144,80,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range Electronegativity,0.0036124043836433537,0.0003175164486966103,81,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum MendeleevNumber,0.0036075638793461096,0.00015048685903102578,82,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range MendeleevNumber,0.003530964808963681,0.00016835533558391327,83,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NfUnfilled,0.0034828063974817283,0.0003289684568137549,84,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_cn_max,0.003420003391523204,0.00020655236625574102,85,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev NfValence,0.0033914266047175984,0.00017607466010327323,86,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean NfValence,0.003225876749138039,0.00015761461456565256,87,reference_only_no_dominance_claim
+gini_feature,A3,gini,mo_cn_min,0.0031702117727426494,0.000132806935074485,88,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NfValence,0.0028653457071854847,0.0003639949279318547,89,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NfValence,0.002808103378576187,0.00035543148998553643,90,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NpUnfilled,0.0025132481381893576,0.0003886944157289008,91,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum SpaceGroupNumber,0.0018865247823890454,0.00020471828665960897,92,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range SpaceGroupNumber,0.0018800672719526408,0.00016961783266154868,93,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum Row,0.0018127056941382683,0.00040525907191591603,94,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mean GSbandgap,0.0017996788419618597,0.00011699200998246759,95,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData avg_dev GSbandgap,0.0016713627071323247,0.00011340199845998636,96,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range Row,0.0015767117420279898,0.00024540435529477115,97,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum Column,0.0013526630862481328,0.00011778822918765595,98,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range Column,0.0012715318330691696,5.2194132580933755e-05,99,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum NValence,0.001265112802186635,4.161042521205239e-05,100,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum NUnfilled,0.0010612015207963153,3.566732024337032e-05,101,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum NsValence,0.0008054712038442071,6.61821368610423e-05,102,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NsUnfilled,0.0007582291241782816,5.3980364161681084e-05,103,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NsValence,0.0007316601617411084,5.70943260007066e-05,104,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range GSbandgap,0.0007158716374965348,0.00014497281891883657,105,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum NsUnfilled,0.000692827445928397,5.587897697429082e-05,106,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData maximum GSbandgap,0.0006705679208612445,6.347398041381856e-05,107,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum Number,0.0004893832429751019,5.76029841619866e-05,108,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum AtomicWeight,0.0004777224800354824,2.6203530575682913e-05,109,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode Electronegativity,0.0002498703373377463,7.980697239421211e-05,110,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode MendeleevNumber,0.00024925559539323443,4.4977414342827484e-05,111,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode Column,0.00021768154002711274,6.222768157070763e-05,112,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NpValence,0.00018136231841624532,2.1840656267885434e-05,113,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NpUnfilled,0.00017759263897387524,2.0725436753432474e-05,114,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum GSvolume_pa,0.00015245381398612507,3.5309162549506e-05,115,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NValence,0.00011061120748458294,1.0334506260992537e-05,116,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NUnfilled,0.00010092858662187107,1.9006452508675852e-05,117,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode AtomicWeight,0.00010092105404376326,8.258246462506744e-06,118,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode Number,0.00010078178958289192,1.547173478944014e-05,119,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode MeltingT,8.844969908775664e-05,1.3761746052122537e-05,120,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode GSvolume_pa,8.644600754248041e-05,1.9035741370924906e-05,121,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode CovalentRadius,8.460973692560163e-05,1.6641818225088265e-05,122,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NsValence,8.14342832994664e-05,2.539263328770373e-05,123,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode SpaceGroupNumber,6.449824839134617e-05,1.2062903527987761e-05,124,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode Row,6.263608542541695e-05,1.203449619296483e-05,125,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NsUnfilled,4.012743678790603e-05,1.017547155154202e-05,126,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum NpValence,1.8961307205573673e-05,9.242195448837615e-06,127,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData range NpValence,1.5964107621942863e-05,9.512507411826868e-06,128,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NdValence,1.4413015017173325e-05,4.6054407105900945e-06,129,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData minimum NpUnfilled,7.303714689779674e-06,2.9544762429060752e-06,130,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode GSmagmom,4.836543325651357e-06,2.771195725186074e-06,131,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NfValence,3.277404527839467e-06,3.905671331541654e-06,132,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NdUnfilled,3.171285387442139e-06,3.4709795528419074e-06,133,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode NfUnfilled,1.1074854602459707e-06,2.2149709204919414e-06,134,reference_only_no_dominance_claim
+gini_feature,A3,gini,MagpieData mode GSbandgap,2.555002342962606e-07,5.110004685925212e-07,135,reference_only_no_dominance_claim
+gini_group,A3,gini,Other_Magpie,0.6064083887544299,0.0024160419441824703,1,reference_only_no_dominance_claim
+gini_group,A3,gini,G,0.22777116135303288,0.002321910954722435,2,reference_only_no_dominance_claim
+gini_group,A3,gini,GSmagmom_family,0.16582044989253716,0.003271399454046204,3,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev GSmagmom,0.03905304568746398,0.004578321410842927,1,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean GSmagmom,0.03422000097208915,0.006768637554590226,2,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum GSmagmom,0.032809173191143945,0.004891713786911827,3,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range GSmagmom,0.030601093561646853,0.0034720168304920008,4,reference_only_no_dominance_claim
+gini_feature,A6,gini,mm_dist_min,0.021818353248283604,0.001981233810303299,5,reference_only_no_dominance_claim
+gini_feature,A6,gini,mm_dist_nn_mean,0.021414174451860276,0.0019017978128959363,6,reference_only_no_dominance_claim
+gini_feature,A6,gini,spacegroup_number,0.018707888705371534,0.0004907084671863513,7,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NdValence,0.01671366286549315,0.001421902207805209,8,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NdUnfilled,0.016654908058197443,0.0014096805154536524,9,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_len_min,0.016527470887926145,0.0007246065100746883,10,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NdValence,0.01650877848342787,0.002310696402757024,11,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_len_mean,0.01574204514538462,0.0006098827105518044,12,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NdUnfilled,0.01562653165718016,0.0025343932132087022,13,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev GSvolume_pa,0.015592724676610553,0.0014914776626684923,14,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NdUnfilled,0.015560355700506266,0.0014307373639588928,15,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NdUnfilled,0.014362236203467766,0.0018268380020461143,16,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NdValence,0.014101770007312988,0.0011324092189586078,17,reference_only_no_dominance_claim
+gini_feature,A6,gini,mom_angle_min,0.013630235563938733,0.001942030734594958,18,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NpValence,0.013380458737757372,0.0013375423159289004,19,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_len_max,0.013085180892959281,0.00048630742514139453,20,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NdValence,0.012968358257481208,0.0006101400418155147,21,reference_only_no_dominance_claim
+gini_feature,A6,gini,mom_angle_mean,0.01280608982168523,0.0015349541098255218,22,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_len_std,0.01251411184515408,0.0002994561871948553,23,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean GSvolume_pa,0.011822694389046966,0.0015197266296121555,24,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev SpaceGroupNumber,0.011732046718538067,0.0007908623813551435,25,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev Column,0.011629389199274481,0.0005135268159791265,26,reference_only_no_dominance_claim
+gini_feature,A6,gini,vol_per_atom,0.011452518822212232,0.0003936292244400872,27,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean SpaceGroupNumber,0.01141079983958698,0.0004211028270772473,28,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean MeltingT,0.011410629813377865,0.0004102295137304763,29,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NUnfilled,0.011225986632083323,0.00017011843217706182,30,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev MeltingT,0.011153349406996017,0.0006273876760575589,31,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum AtomicWeight,0.011094133862160745,0.0021461851147663987,32,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NpUnfilled,0.011011407447569928,0.0014952085016389795,33,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_distortion_mean,0.010851311750526707,0.0005030865059141463,34,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum Number,0.010605539306957458,0.0006137641973682191,35,reference_only_no_dominance_claim
+gini_feature,A6,gini,mom_angle_std,0.010580819112257178,0.0006205153630563835,36,reference_only_no_dominance_claim
+gini_feature,A6,gini,mom_angle_max,0.010437324501515842,0.0007459015585921146,37,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NUnfilled,0.01035846013579455,0.0008278700961164625,38,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NUnfilled,0.010249863921925662,0.00035373386567300817,39,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NValence,0.010113271892855468,0.00038476755868286456,40,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean Electronegativity,0.010074164276310176,0.0004601621698771994,41,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean Column,0.01003596275051894,0.0005846881683303595,42,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range MeltingT,0.00995927624941923,0.0007068201820279758,43,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev Electronegativity,0.009957961706515767,0.00039949711431757674,44,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev Number,0.00989308984703571,0.0002805924744753021,45,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum MeltingT,0.009857536993563667,0.0007364884372942094,46,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range AtomicWeight,0.009634705470237042,0.001273971818231969,47,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev AtomicWeight,0.009532237161102592,0.0006447551957237363,48,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NValence,0.009293011719183153,0.00016189095896325013,49,reference_only_no_dominance_claim
+gini_feature,A6,gini,density,0.00911377619400926,0.0002093228490455264,50,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NUnfilled,0.009093679031024841,0.0009978509460475075,51,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev MendeleevNumber,0.008900884257458193,0.00012923789127732962,52,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev CovalentRadius,0.008898713388590048,0.0003501199063508757,53,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NpValence,0.008613289210173684,0.0006241801250134069,54,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean AtomicWeight,0.008584305020832836,0.0001138071196559733,55,reference_only_no_dominance_claim
+gini_feature,A6,gini,mm_count_4p5_mean,0.008522795424142481,0.00045830279917061364,56,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean MendeleevNumber,0.008504833844224617,0.00020364750145346764,57,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean Number,0.00845437745814318,0.00056251217551835,58,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range Number,0.008383010191440752,0.0007808922821994967,59,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean CovalentRadius,0.008379473314735637,0.00023333550802627766,60,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NValence,0.008246510419286177,0.0010758549888644124,61,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NpUnfilled,0.0077272803497100305,0.0004123564310606618,62,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NValence,0.007469599761250551,0.000564250175607363,63,reference_only_no_dominance_claim
+gini_feature,A6,gini,frac_o_bridging,0.007240052824439999,0.003680025109476787,64,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev Row,0.007059086889662819,0.00035678365409366194,65,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NfUnfilled,0.006630491289749266,0.00039207386909001875,66,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean Row,0.006628596490495557,0.00020196930838278936,67,reference_only_no_dominance_claim
+gini_feature,A6,gini,crystal_system,0.006359436455520208,0.0002157627740309715,68,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum CovalentRadius,0.005958357359988382,0.0005499376419923964,69,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NfUnfilled,0.005872024876981742,0.0004436401835567763,70,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_cn_mean,0.005747657521735715,0.0002733560929434138,71,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range CovalentRadius,0.005661300135441088,0.000628072377041159,72,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NsValence,0.005509681212776931,0.0003175458030628496,73,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum GSvolume_pa,0.005313053860696073,0.00036198507145767045,74,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_cn_std,0.005209972049190593,0.00027300132424253005,75,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NsValence,0.005178395960313153,0.0002699160689327739,76,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range GSvolume_pa,0.005126979258094177,0.00020452297393679526,77,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NsUnfilled,0.004898553835466569,0.0003949621757502668,78,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NsUnfilled,0.004797877743557009,0.00015875817549843154,79,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range Electronegativity,0.004351463483285941,0.0002808386222464201,80,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum MendeleevNumber,0.004134370549514624,0.0002942228915608965,81,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range MendeleevNumber,0.0040504266062980875,0.00011451816908907737,82,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum Electronegativity,0.0040102670175891,0.00021699135686555727,83,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NfUnfilled,0.003978656560921214,0.0004961720143495966,84,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NfUnfilled,0.0037757575651745133,0.0003899180561895303,85,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev NfValence,0.0036350285409955012,0.0002519709659985004,86,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean NfValence,0.00343243068029223,0.0002286196930828964,87,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NpUnfilled,0.003328376091328685,0.0009380006744726538,88,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NpUnfilled,0.003317666287573949,0.0007663344943164601,89,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_cn_max,0.003272756357284609,0.00027116957312383786,90,reference_only_no_dominance_claim
+gini_feature,A6,gini,mo_cn_min,0.0032013227604195246,0.0002889330650163079,91,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NfValence,0.0030896417622517667,0.0007025290544529316,92,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NfValence,0.003062381233333056,0.00033856638392845164,93,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum Row,0.0028771428990517923,0.0007080114828793869,94,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range Row,0.002170534414980969,0.0006599057404636682,95,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum SpaceGroupNumber,0.0019319041776231943,0.0001292950089772477,96,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range SpaceGroupNumber,0.0018967821271508596,8.25778854065096e-05,97,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mean GSbandgap,0.0018557136974548488,0.00015874327804630254,98,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData avg_dev GSbandgap,0.0017903057650749653,9.619622735139406e-05,99,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range Column,0.0016045847378050096,7.95032917662674e-05,100,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum Column,0.0015613009853929125,6.262873825202627e-05,101,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum NValence,0.0015495865158380484,5.429598516386744e-05,102,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum NUnfilled,0.0011783195912606391,0.00010501428227956894,103,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum NsValence,0.0009567123074695086,7.106956376234031e-05,104,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NsValence,0.0009325777386575776,6.098979758359313e-05,105,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum GSbandgap,0.0008943516968427844,0.00010329425442430116,106,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData maximum NsUnfilled,0.0008614885308520831,7.903325479252379e-05,107,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range GSbandgap,0.0008444202592130263,0.00010856778753854178,108,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NsUnfilled,0.0007876131166236224,7.60301741526063e-05,109,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum AtomicWeight,0.0006569481143262251,0.0001081849010750706,110,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum Number,0.0005962051561107044,7.27850247565751e-05,111,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode Electronegativity,0.00027212436864612713,4.937970153668893e-05,112,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode MendeleevNumber,0.00026752219730678025,8.609945586172722e-05,113,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode Column,0.0002303488062512237,4.442635365343164e-05,114,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NpValence,0.0002068457202459519,5.971618938974484e-05,115,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NpUnfilled,0.00020375068944492123,2.7173872858376915e-05,116,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum GSvolume_pa,0.00018704271477244398,5.5105315734631455e-05,117,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode Number,0.000134295265745073,1.1899240437816267e-05,118,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NUnfilled,0.00012967070914407343,2.1953856447000438e-05,119,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode AtomicWeight,0.00012656422031726605,1.8388430077494594e-05,120,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NValence,0.00012576096251584243,1.581386502793984e-05,121,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NsValence,0.00010707865996791145,4.01344674880578e-05,122,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode GSvolume_pa,9.630882533828127e-05,1.4466846297348727e-05,123,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode CovalentRadius,9.091638372794904e-05,1.5385580507401476e-05,124,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode MeltingT,8.986079988038485e-05,1.8528744558786078e-05,125,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode SpaceGroupNumber,7.32887226573375e-05,1.609703244205783e-05,126,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode Row,6.581611768854156e-05,7.098464512547309e-06,127,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NsUnfilled,5.071004543482824e-05,1.4729284622983916e-05,128,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NdValence,2.019061271131028e-05,1.396646207001182e-05,129,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData range NpValence,1.737314188200283e-05,7.034967728721547e-06,130,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum NpValence,1.708900047125868e-05,8.554979872380804e-06,131,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData minimum NpUnfilled,1.3598858578194007e-05,5.44084384078167e-06,132,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NfValence,9.760714924257152e-06,6.940020043440303e-06,133,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NdUnfilled,6.560038080440578e-06,2.3931875009589796e-06,134,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode NfUnfilled,6.273288455701949e-06,3.5018541709494137e-06,135,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode GSbandgap,2.2056236795989045e-06,2.9201558530677388e-06,136,reference_only_no_dominance_claim
+gini_feature,A6,gini,MagpieData mode GSmagmom,1.8190061012632823e-06,1.719713574585866e-06,137,reference_only_no_dominance_claim
+gini_group,A6,gini,Other_Magpie,0.6250795732457369,0.01113160051542115,1,reference_only_no_dominance_claim
+gini_group,A6,gini,G,0.21316796917492611,0.004512616150990064,2,reference_only_no_dominance_claim
+gini_group,A6,gini,GSmagmom_family,0.1366851324184452,0.007712419350143154,3,reference_only_no_dominance_claim
+gini_group,A6,gini,S,0.02506732516089174,0.0006863196249365372,4,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range GSmagmom,0.04641893238315389,0.0019628370109361247,1,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev GSmagmom,0.04568254032555927,0.003737851734342119,2,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum GSmagmom,0.04164264380835257,0.0036185559001614335,3,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean GSmagmom,0.035010009541412465,0.003656499263162791,4,reference_only_no_dominance_claim
+gini_feature,A8,gini,struct_n_mag_sites,0.029474793597801148,0.001342431071726595,5,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NdUnfilled,0.02114914872788165,0.0017946092325804872,6,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NdUnfilled,0.020502151318850862,0.0027535454492473668,7,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NdUnfilled,0.01981839066305302,0.00042299698740268286,8,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NdValence,0.017190727535720342,0.002532758547512856,9,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean GSvolume_pa,0.017041937218389848,0.001567312733148923,10,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev GSvolume_pa,0.016738588874683165,0.0008072979789445238,11,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean MeltingT,0.015807048063297045,0.0005480581539306665,12,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NdValence,0.015695379424719474,0.0010751869661970329,13,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NdValence,0.015662777603077008,0.0006223430811342491,14,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NdUnfilled,0.01549375532316517,0.0007166086982084564,15,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NpValence,0.015333338181667863,0.001662664874258865,16,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NpUnfilled,0.015268558360418637,0.0019238140973698117,17,reference_only_no_dominance_claim
+gini_feature,A8,gini,struct_lat_b,0.015068510744494524,0.00020372994018185396,18,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NdValence,0.014687693229874066,0.0016828241586530834,19,reference_only_no_dominance_claim
+gini_feature,A8,gini,struct_lat_a,0.014687450819332464,0.00030154635178486597,20,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev Column,0.01452031096370024,0.0005708137277530534,21,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev SpaceGroupNumber,0.014272716554737353,0.0006469242027315129,22,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev MeltingT,0.013848005241120457,0.00041457346632313186,23,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NUnfilled,0.013781256504057707,0.0006701704441656784,24,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean SpaceGroupNumber,0.013725516820228545,0.0009517598796327589,25,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum AtomicWeight,0.013064293265995222,0.0006395651505690596,26,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean Column,0.01305327717971683,0.00036549728684545234,27,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NValence,0.01291214587150669,0.0002167838743186036,28,reference_only_no_dominance_claim
+gini_feature,A8,gini,struct_lat_c,0.012891333447372658,0.0001938503472934671,29,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NUnfilled,0.012888798185855277,0.0008823357232556468,30,reference_only_no_dominance_claim
+gini_feature,A8,gini,struct_volume,0.012599186400451271,0.00029791694085699264,31,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev Electronegativity,0.012543212677515469,0.00023661805182551872,32,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NUnfilled,0.01250303320127914,0.00030530723785812414,33,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean Electronegativity,0.01234295018907798,0.0003342378717995595,34,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum MeltingT,0.011772912661595985,0.001049444561387662,35,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range AtomicWeight,0.011679812239947419,0.0010775186295998054,36,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NValence,0.011445755244427206,0.00039074661124000157,37,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NUnfilled,0.011306795755745256,0.001029334802518418,38,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev MendeleevNumber,0.011248305745760965,0.00037965114017009764,39,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum Number,0.01112595352252147,0.00135522043675574,40,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range MeltingT,0.011023262410430733,0.00040122299632182486,41,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev AtomicWeight,0.010972252160874382,0.00035120768415383095,42,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NpValence,0.010917063743195562,0.0006296685111458988,43,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev Number,0.010675439106454743,0.00027595554766949513,44,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean MendeleevNumber,0.010493543304991373,0.0002280840027677924,45,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean CovalentRadius,0.010276884883591759,0.0002639112939334959,46,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev CovalentRadius,0.010269604674981727,0.000359623042864115,47,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean AtomicWeight,0.010268748566099838,0.0001738279938251951,48,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean Number,0.009803965292192341,0.0003930931050674943,49,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NpUnfilled,0.009798260220581162,0.0005185430939687265,50,reference_only_no_dominance_claim
+gini_feature,A8,gini,struct_nsites,0.009553147936885017,0.0002485046462178003,51,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NfUnfilled,0.008639248923683939,0.0008472634286927795,52,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev Row,0.008570175238758308,0.00045044256772694104,53,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NfUnfilled,0.00826748994499427,0.0005923771195496203,54,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range Number,0.008130103190366448,0.0011751463241221056,55,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean Row,0.00801987090701431,0.0002386806410050937,56,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NValence,0.007155403648159944,0.0006467047860365846,57,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NValence,0.007097182851284798,0.0004324459988243346,58,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum CovalentRadius,0.006627027496077605,0.00036664283597696097,59,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum GSvolume_pa,0.006571969010298617,0.0005896688294937701,60,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range CovalentRadius,0.00649694907749869,0.0006118761078405467,61,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NsValence,0.006240269622915632,0.0005565824977792742,62,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NsValence,0.0061663904834008436,0.00036414055865083614,63,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NsUnfilled,0.006046123378362686,0.00035396641274859815,64,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NsUnfilled,0.00600790977786933,0.0004299366924740676,65,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range GSvolume_pa,0.005749201182888499,0.0005869097382337093,66,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NfUnfilled,0.005518810327626524,0.00015485549471250533,67,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NfUnfilled,0.005433454261643715,0.00016457448643708545,68,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum MendeleevNumber,0.004812863841610502,0.0005956944443011292,69,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range MendeleevNumber,0.004652682630159707,0.0002940468993697763,70,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range Electronegativity,0.004562531374295662,0.0003778238094590424,71,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum Electronegativity,0.0044088794791594926,0.00029086952143562273,72,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NpUnfilled,0.003989889371530593,0.0009427551939994578,73,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev NfValence,0.00374550070764015,0.00024097757243100526,74,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean NfValence,0.003716522089578246,0.0002987110355522043,75,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum Row,0.003143556185501216,0.000565972921605412,76,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range Row,0.002876760465841877,0.0012231281621900593,77,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NfValence,0.0028588978027038765,0.0004843058445686112,78,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NfValence,0.0027536467512169448,0.00030752884903148515,79,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range SpaceGroupNumber,0.002263922776725025,0.00016145536325156725,80,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NpUnfilled,0.002227350390924651,0.0003807069467102848,81,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum SpaceGroupNumber,0.0021094924268639883,0.00020336774775442788,82,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mean GSbandgap,0.0020819258658134215,4.124535574887055e-05,83,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData avg_dev GSbandgap,0.002056466469995036,0.0001986632454187218,84,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum NValence,0.001790075713364039,0.00011495763446380138,85,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range Column,0.001632335669255664,0.00012005623442096088,86,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum Column,0.001621977766446507,8.067857524790804e-05,87,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum NUnfilled,0.0013046674002816616,0.00014729603479854197,88,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum NsUnfilled,0.0009690572244494308,7.905907879219768e-05,89,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NsValence,0.000956080288479325,4.2715285601983164e-05,90,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NsUnfilled,0.0009373642416591341,7.385772905123905e-05,91,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum NsValence,0.0009314497091083736,5.5239580247965735e-05,92,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData maximum GSbandgap,0.000736951697031896,5.157140699916178e-05,93,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range GSbandgap,0.0006903358132261129,9.83119374092145e-05,94,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum AtomicWeight,0.0006088746334525317,2.9613388531779387e-05,95,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum Number,0.0005970520312141455,5.975564511629906e-05,96,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode MendeleevNumber,0.00026311811363033275,5.5942436123781045e-05,97,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode Electronegativity,0.00023978566359468515,5.498014424838958e-05,98,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode Column,0.00020729214103442717,5.3537935527065374e-05,99,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum GSvolume_pa,0.00018583696054599654,6.252844983987021e-05,100,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NpUnfilled,0.0001564239585225808,5.308305059175594e-05,101,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NpValence,0.00015637551524390306,2.8459790221617986e-05,102,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NUnfilled,0.00012563662007672606,1.7954405304360313e-05,103,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode Number,0.000125037136937012,2.4583268700374405e-05,104,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode AtomicWeight,0.00012195926302302525,3.048515385756219e-05,105,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode MeltingT,9.71940321191459e-05,1.3646117077852326e-05,106,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NValence,9.684336727342528e-05,1.5742023556247247e-05,107,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode GSvolume_pa,9.056062710765213e-05,1.76131101427018e-05,108,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode CovalentRadius,8.872544036461064e-05,7.222625570852944e-06,109,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NsValence,7.642137180027681e-05,6.175879283057861e-06,110,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode Row,6.250968288531514e-05,1.69171731975765e-05,111,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode SpaceGroupNumber,5.479463784758366e-05,1.8775975645698748e-05,112,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NsUnfilled,5.446304723494826e-05,8.751301770232856e-06,113,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NdValence,1.5640300661740245e-05,4.963019565453206e-06,114,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData range NpValence,1.228942236263842e-05,5.313715197190641e-06,115,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum NpValence,1.1130099832597011e-05,2.1086094999526057e-06,116,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData minimum NpUnfilled,9.825753315908024e-06,7.837643254770685e-06,117,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NdUnfilled,7.3872909290012765e-06,4.619502600754013e-06,118,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NfValence,6.579215604645657e-06,5.028060745984391e-06,119,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode NfUnfilled,3.751533300795324e-06,3.287875763571807e-06,120,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode GSmagmom,2.528864475037244e-06,2.014778081899466e-06,121,reference_only_no_dominance_claim
+gini_feature,A8,gini,MagpieData mode GSbandgap,1.0800821064455933e-06,1.5041945941364555e-06,122,reference_only_no_dominance_claim
+gini_group,A8,gini,Other_Magpie,0.7369689221307099,0.0037232012568594306,1,reference_only_no_dominance_claim
+gini_group,A8,gini,GSmagmom_family,0.16875665492295325,0.003692273385647481,2,reference_only_no_dominance_claim
+gini_group,A8,gini,E,0.09427442294633709,0.00142617279550501,3,reference_only_no_dominance_claim
