@@ -1,0 +1,5 @@
+name,material_id,query_formula,reduced_formula,chemsys,status,experimental_ordering,experimental_source,mp_ordering,energy_above_hull,nsites,spacegroup_symbol,chemsys_in_v0,scoring_mode,n_models_used,pred_a3_rf_ferro,percentile_vs_v0_all,percentile_vs_v0_stable,note
+NiO (mp-19009),mp-19009,NiO,NiO,Ni-O,evaluated,AFM,Coey (2010),Unknown,0.0,2,Fm-3m,True,single_heldout_fold_1,1,0.7733333333333333,63.39668914776211,75.02679528403002,ordering=Unknown in MP
+Cr2O3 (mp-19399),mp-19399,Cr2O3,Cr2O3,Cr-O,evaluated,AFM,Coey (2010),Unknown,0.0,10,R-3c,True,single_heldout_fold_0,1,0.78,64.1017780502759,75.70560914612362,ordering=Unknown in MP
+alpha-Fe2O3 (mp-19770),mp-19770,Fe2O3,Fe2O3,Fe-O,evaluated,"AFM below Morin transition (T_M ~ 260 K); canted AFM (weak FM) above T_M, T_N ~ 950 K",Coey (2010),Unknown,0.0,10,R-3c,True,single_heldout_fold_2,1,0.9933333333333333,98.27559779276518,99.2497320471597,Hematite; ordering=Unknown in MP
+TiO2 (mp-390),mp-390,TiO2,TiO2,O-Ti,evaluated,NM,CRC Handbook,Unknown,0.0,6,I4_1/amd,True,single_heldout_fold_4,1,0.4,40.948804414469656,59.414076455877094,Control NM; ordering=Unknown in MP

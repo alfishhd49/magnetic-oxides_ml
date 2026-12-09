@@ -1,5 +1,8 @@
 .env
+.env.*
+!.env.example
 datasets/*.json.gz
+!datasets/external_structures_v0.json.gz
 datasets/*.csv.gz
 datasets/oxides_features_*.csv
 data/
