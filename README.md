@@ -16,6 +16,7 @@ Computational materials science project investigating machine learning for the p
 6. [Scientific Caveats & Limitations](#6-scientific-caveats--limitations)
 7. [Repository Structure & Reproducibility](#7-repository-structure--reproducibility)
 8. [Stage 2 Roadmap (`05_...`)](#8-stage-2-roadmap-05_)
+9. [References](#9-references)
 
 ---
 
@@ -29,9 +30,9 @@ Computational materials science project investigating machine learning for the p
 - **Pre-registered main Stage 1 model:** **`A3 (M + G) + Random Forest`** (`116` active Magpie compositional descriptors + `19` intensive local 3D descriptors, strictly excluding space-group symmetry `S` and extensive unit-cell parameters `E`).
 
 **Summary of Stage 1 results:**
-- The model reliably separates magnetic oxides from non-magnetic (`NM`) ones (`GroupKFold(chemsys)` `ROC-AUC (all) = 0.9419 ± 0.0050`, `PR-AUC = 0.9433 ± 0.0034`, `ROC-AUC (open-shell) = 0.8977 ± 0.0059`), but **separates `FM+FiM` from `AFM` substantially more weakly** (`AUC (FM+FiM vs AFM, open-shell) = 0.7364 ± 0.0097` under `GroupKFold(chemsys)` and `0.6905 ± 0.1237` macro-average under strict `LOEO`).
+- The model reliably separates `FM+FiM` oxides from non-magnetic (`NM`) ones (`GroupKFold(chemsys)` `ROC-AUC (all) = 0.9419 ± 0.0050`, `PR-AUC = 0.9433 ± 0.0034`, `ROC-AUC (open-shell) = 0.8977 ± 0.0059`), but **separates `FM+FiM` from `AFM` substantially more weakly** (`AUC (FM+FiM vs AFM, open-shell) = 0.7364 ± 0.0097` under `GroupKFold(chemsys)` and `0.6905 ± 0.1237` macro-average under strict `LOEO`).
 - Leakage diagnostics (`03`) confirm that **extensive cell geometry (`E`) carries a strong signal for `FM+FiM vs AFM`** (`A7 RF = 0.7442`, `A8 RF = 0.7593` 5-fold mean; triggering red flags `F1` and `F2`), consistent with DFT magnetic supercell artifacts for `AFM` entries in Materials Project; accordingly, `A8` is **not** selected as the main model.
-- In out-of-fold (OOF) ranking (`04`), only **`2/4` pre-registered primary comparisons** are statistically significant (both against `mag_ion_atomic_frac`); **`A3 RF` shows no statistically significant `EF@K` advantage over composition-only `A1 RF`**. For `AFM` detection, non-ML baselines fail in both directions, while `A3 RF` performs weakly (`EF = 1.82` at bottom-5% vs. theoretical ceiling `10.54`).
+- In out-of-fold (OOF) ranking (`04`), only **`2/4` pre-registered primary comparisons** are statistically significant (both against `mag_ion_atomic_frac`; nominal 95% CIs from `500` `chemsys`-cluster bootstrap resamples, unadjusted for multiplicity); **`A3 RF` shows no statistically significant `EF@K` advantage over composition-only `A1 RF`**. For bottom-$K$ `AFM` detection, `A3 RF` is at random level at `K = 1%` (`EF = 0.97`) with modest enrichment at `K = 5%–20%` (`EF = 1.82–2.24` vs. theoretical ceiling `5.0–10.5`); `mag_ion_atomic_frac` shows only weak non-monotonic enrichment at `10%–20%` (`EF = 1.38–1.35`), while `mean_GSmagmom` and both reversed non-ML baselines stay below random (`EF < 1`) at all four cutoffs (`1%`, `5%`, `10%`, `20%`).
 - Retrospective screening of thermodynamically stable phases ($E_{\text{hull}} = 0$) with a label-free paramagnet filter (`R1–R4`) yields a primary non-toxic **`clean`-only Top-50** with `Precision@50 = 0.9400` (`47/50`) and an overall Top-50 with `Precision@50 = 1.0000` (`50/50`, though only `21/50` belong to the `clean` tier). High precision reflects an **interpolation regime** (`92–94%` cross-fold $d$-metal analogs) and a broad tie plateau.
 
 ---
@@ -152,7 +153,7 @@ Out of `39` checks, **`6` red flags triggered** (`2` in `F1` and `4` in `F2`):
 
 ### 5.1 OOF Ranking & 4 Pre-Registered `primary` Comparisons (`results/ranking_enrichment_summary.csv`)
 
-OOF verification of `oof_rf_A3_ferro` matched `structure_ablation_summary.csv` to within `<= 1.11e-16`. All 95% CIs use `500×` `chemsys`-cluster bootstrapping (`RANDOM_STATE = 42`).
+OOF verification of `oof_rf_A3_ferro` matched `structure_ablation_summary.csv` to within `<= 1.11e-16`. All nominal 95% CIs use `500` `chemsys`-cluster bootstrap resamples (`RANDOM_STATE = 42`), **unadjusted for multiplicity**.
 
 **Outcome of the 4 pre-registered `primary` comparisons (`A3 RF − comparator`):** only **`2/4`** are statistically significant (both against `mag_ion_atomic_frac`; **no statistically significant gain for `A3 RF` over `A1 RF`**):
 - `all / top_k_ferro / 10%` vs. `A1 RF`: `ΔEF = +0.0071 [-0.0021, +0.0193]` — **not significant**.
@@ -167,15 +168,21 @@ OOF verification of `oof_rf_A3_ferro` matched `structure_ablation_summary.csv` t
 | `all / top-10%` | `A3 LR` | `1.7840 [1.7229, 1.8509]` | `0.9609` | `0.1784` | `1` |
 | `all / top-10%` | `mean_GSmagmom` | `1.7072 [1.6480, 1.7694]` | `0.9195` | `0.1707` | `29` |
 | `all / top-10%` | `mag_ion_atomic_frac` | `1.3899 [1.3239, 1.4576]` | `0.7487` | `0.1390` | `463` |
+| `in_magnetic_ion_subset / top-10%` (`k = 954`, `EF_max = 1.3808`) | **`A3 RF`** | **`1.3663 [1.3378, 1.3942]`** | `0.9895` | `0.1367` | `197` |
+| `in_magnetic_ion_subset / top-10%` | `A1 RF` | `1.3591 [1.3305, 1.3845]` | `0.9843` | `0.1359` | `178` |
+| `open_shell_mag_mask / bottom-1% AFM` (`k = 76`, `EF_max = 10.54`) | **`A3 RF`** | `0.9708 [0.2856, 1.5308]` | `0.0921` | `0.0097` | `8` |
 | `open_shell_mag_mask / bottom-5% AFM` (`k = 382`, `EF_max = 10.54`) | **`A3 RF`** | **`1.8211 [1.3337, 2.1945]`** | `0.1728` | `0.0912` | `22` |
 | `open_shell_mag_mask / bottom-5% AFM` | `A1 RF` | `1.5451 [1.2390, 1.9768]` | `0.1466` | `0.0773` | `16` |
 | `open_shell_mag_mask / bottom-5% AFM` | `A3 LR` | `0.8002 [0.5343, 1.0510]` | `0.0759` | `0.0401` | `1` |
 | `open_shell_mag_mask / bottom-5% AFM` | `mean_GSmagmom` *(rev: `0.4139`)* | `0.5518 [0.3254, 0.8502]` | `0.0524` | `0.0276` | **`2,528`** |
 | `open_shell_mag_mask / bottom-5% AFM` | `mag_ion_atomic_frac` *(rev: `0.6898`)* | `0.8278 [0.5089, 1.2441]` | `0.0785` | `0.0414` | `38` |
 | `open_shell_mag_mask / bottom-10% AFM` (`k = 763`, `EF_max = 10.00`) | **`A3 RF`** | **`2.2379 [1.9129, 2.5676]`** | `0.2123` | `0.2238` | `31` |
+| `open_shell_mag_mask / bottom-10% AFM` | `mag_ion_atomic_frac` *(rev: `0.5940`)* | `1.3814 [1.1512, 1.6608]` | `0.1311` | `0.1381` | `329` |
+| `open_shell_mag_mask / bottom-20% AFM` (`k = 1,526`, `EF_max = 5.00`) | **`A3 RF`** | **`2.2033 [2.0087, 2.4030]`** | `0.2090` | `0.4406` | `45` |
+| `open_shell_mag_mask / bottom-20% AFM` | `mag_ion_atomic_frac` *(rev: `0.5733`)* | `1.3538 [1.2080, 1.5702]` | `0.1284` | `0.2707` | `197` |
 
-- At `all / K = 50` and `K = 100`, `A3 RF` saturates (`Precision = 1.0000`, `225` phases tied at `1.0`). At `all / top-10%`, the exploratory difference `A3 RF − mean_GSmagmom` is `ΔEF = +0.1266 [+0.0932, +0.1714]`.
-- **AFM takeaway:** **non-ML baselines do not work for `AFM` detection (no monotonic signal in either direction, with `mean_GSmagmom` cutting across a `2,528`-entry tie plateau), while `A3 RF` performs weakly (`EF = 1.82` vs. a ceiling of `10.54`).**
+- Top-$K$ ferro enrichment saturates near the theoretical ceiling on both `all` (`EF_max = 1.8566`; at `K = 50` and `K = 100`, `A3 RF` reaches `Precision = 1.0000` with `225` phases tied at `1.0`) and `in_magnetic_ion_subset` (`EF_max = 1.3808`, `A3 RF EF@10% = 1.3663`). At `all / top-10%`, the exploratory difference `A3 RF − mean_GSmagmom` is `ΔEF = +0.1266 [+0.0932, +0.1714]`.
+- **AFM takeaway:** **`A3 RF` is at random level at `K = 1%` (`EF = 0.97`) and achieves modest enrichment at `K = 5%–20%` (`EF = 1.82 / 2.24 / 2.20` vs. theoretical ceilings `10.54 / 10.00 / 5.00`). `mag_ion_atomic_frac` shows only weak non-monotonic enrichment at `K = 10%` (`1.38`) and `20%` (`1.35`) (`0.00` at `1%`, `0.83` at `5%`), whereas `mean_GSmagmom` (cutting across a `2,528`-entry tie plateau) and both reversed non-ML baselines (`mean_GSmagmom_rev`, `mag_ion_atomic_frac_rev`) yield `EF < 1` at all four cutoffs (`K = 1%, 5%, 10%, 20%`).**
 
 ![OOF enrichment curves EF@K and bottom-K AFM detection](figures/04_ranking_enrichment.png)
 
@@ -189,10 +196,11 @@ A label-free physical filter against likely paramagnets was applied to all `2,79
 
 In total, `1,498 / 2,799` phases were filtered out (`results/paramagnet_filtered_out.csv`); `1,301` passed → `1,044` unique `chemsys` (of which `595` have `element_risk_tier == "clean"`).
 
-- **Primary shortlist for the non-toxic objective — `clean`-only Top-50 (`results/top50_stable_candidates_clean.csv`):** **`Precision@50 = 0.9400` (`47/50`)** (`45 FM`, `2 FiM`, `3 AFM`, `0 NM`: `NaFe(SiO3)2` `mp-21867`, `Fe2SiO4` `mp-20313`, `NaMnVO4` `mp-1193468`; `18/50` have `mp-12xxxxx` IDs); cross-fold $d$-analog share is **`92.0%`** (median `10.5`); excluding `f-in-core` lanthanides (`MPRelaxSet`) would drop `1/50` candidate below `R2 = 0.10`.
-- **Overall Top-50 (`results/top50_stable_candidates.csv`):** `Precision@50 = 1.0000` (`49 FM`, `1 FiM` — `mp-1287594 Ca2CoIrO6`; `0` anomalies, `2` `label_ambiguous`: `mp-761940`, `mp-1287594`), but only **`21/50` are `clean`** (`16` `caution_Ni_Co_Ba`, `11` `caution_and_scarce`, `2` `scarce_Ru_Ir`); `27/50` carry `mp-12xxxxx` IDs (many are theoretical DFT-relaxed entries without experimental synthesis confirmation). Excluding `f-in-core` lanthanides would drop `0/50` below `R2 = 0.10`.
+- **Primary shortlist for the non-toxic objective — `clean`-only Top-50 (`results/top50_stable_candidates_clean.csv`):** **`Precision@50 = 0.9400` (`47/50`)** (`45 FM`, `2 FiM`, `3 AFM`, `0 NM`: `NaFe(SiO3)2` `mp-21867`, `Fe2SiO4` `mp-20313`, `NaMnVO4` `mp-1193468`; `18/50` match the `^mp-12\d{5}$` ID heuristic); cross-fold $d$-analog share is **`92.0%`** (median `10.5`); excluding `f-in-core` lanthanides (`MPRelaxSet`) would drop `1/50` candidate below `R2 = 0.10`.
+- **Overall Top-50 (`results/top50_stable_candidates.csv`):** `Precision@50 = 1.0000` (`49 FM`, `1 FiM` — `mp-1287594 Ca2CoIrO6`; `0` anomalies, `2` `label_ambiguous`: `mp-761940`, `mp-1287594`), but only **`21/50` are `clean`** (`16` `caution_Ni_Co_Ba`, `11` `caution_and_scarce`, `2` `scarce_Ru_Ir`); `27/50` match the `^mp-12\d{5}$` ID heuristic (a proxy for theoretical DFT-relaxed entries without experimental synthesis confirmation, to be verified via the MP `theoretical` flag in Stage 2). Excluding `f-in-core` lanthanides would drop `0/50` below `R2 = 0.10`.
+- **High-scoring stable `AFM` audit (`Li2Mn3CoO8`, `mp-1287701`):** only `1` stable `AFM` phase scores `>= 0.9867` (the Top-50 cutoff) — `mp-1287701` (`score = 0.9933`, `Co-Li-Mn-O`, tier `caution_Ni_Co_Ba`). It passes `R1–R4`, but loses `chemsys` deduplication to `mp-761940` (`Li2MnCo3O8`, `FM`, `score = 1.0000`) in the overall Top-50 and is excluded from the `clean`-only Top-50 by its risk tier.
 - **Same post-filter pool (`R1–R4`, deduplicated by `chemsys`):** `A3 RF = 1.00` (`50/50`), `A1 RF = 0.98` (`49/50`, overlap `29/50` — 1-item difference, no significance claimed), `mean_GSmagmom = 0.84` (`42/50`, overlap `7/50`), `mag_ion_atomic_frac = 0.74` (`37/50`, overlap `2/50`).
-- **Tie plateau & interpolation regime:** `18` unique `chemsys` are tied at exactly `1.0000` and `52` at `>= 0.9867` (`plateau_precision = 1.0000`), making intra-plateau ranking arbitrary. The share of entries with a cross-fold $d$-metal analog rises from `56.4%` (`all_with_d`, median `1.0`) and `75.7%` (`passed_dedup_with_d`, median `4.0`) to **`94.0%`** in Top-50 (median `9.5`) and **`92.0%`** in `clean` Top-50 (median `10.5`); `Precision = 1.00` is therefore **not** a strict out-of-distribution generalization estimate.
+- **Tie plateau & interpolation regime:** `18` unique `chemsys` are tied at exactly `1.0000` and `52` at `>= 0.9867` (`plateau_precision = 1.0000`). Ordering in the `rank` column inside tied score groups therefore reflects **deterministic random tie-breaking (`RANDOM_STATE = 42`)** rather than true score priority, with exact group width recorded in `score_tied_group_size`. The share of entries with a cross-fold $d$-metal analog rises from `56.4%` (`all_with_d`, median `1.0`) and `75.7%` (`passed_dedup_with_d`, median `4.0`) to **`94.0%`** in Top-50 (median `9.5`) and **`92.0%`** in `clean` Top-50 (median `10.5`); `Precision = 1.00` is therefore **not** a strict out-of-distribution generalization estimate.
 
 Representative `clean`-tier candidates from the `1.0000` top plateau (`results/top50_stable_candidates.csv`):
 
@@ -207,15 +215,15 @@ Representative `clean`-tier candidates from the `1.0000` top plateau (`results/t
 
 ### 5.3 Reference Oxides (Experiment vs. MP DFT) & External `ordering=Unknown` Check
 
-Retraining the 5 `A3 + RF` fold models reproduced `oof_rf_A3_ferro` to within `<= 1.11e-16`; the `M + G` featurization unit test on `n = 20` stratified entries passed to within `5.68e-14`.
+Retraining the 5 `A3 + RF` fold models reproduced `oof_rf_A3_ferro` to within `<= 1.11e-16`; the `M + G` featurization unit test on `n = 20` stratified entries passed to within `5.68e-14`. Experimental magnetic orderings are compiled from Coey (2010) and the CRC Handbook (see [Section 9](#9-references)).
 
 | Oxide (`material_id`) | Role / Block | Experiment | MP DFT | $E_{\text{hull}}$ (eV/at.) | `oof_rf_A3` | Percentile (`all`) | Status / Notes |
 | --- | --- | :---: | :---: | ---: | :---: | :---: | --- |
 | `Fe3O4` (`mp-19306`) | `ferro_ref` (internal) | `FiM` | `FM` | `0.013` | `1.0000` | `98.3%` | Passes; metastable in `v0`, `label_ambiguous` |
 | `MnFe2O4` (`mp-697842`) | `ferro_ref` (internal) | `FiM` | `FM` | `0.085` | `1.0000` | `98.3%` | Passes; `P1`, ground state `mp-18750` dropped (`Unknown`) |
-| `NiFe2O4` (`mp-22684`) | `ferro_ref` (internal) | `FiM` | `FiM` | `0.082` | `0.9933` | `96.5%` | Passes; ground state `mp-35596` dropped (`Unknown`) |
-| `CoFe2O4` (`mp-765860`) | `ferro_ref` (internal) | `FiM` | `FM` | `0.055` | `0.9867` | `94.9%` | Passes; metastable in `v0` |
-| `BaFe12O19` (`mp-554293`) | `ferro_ref` (internal) | `FiM` | `FM` | `0.055` | `0.9800` | `93.5%` | Passes; `caution_Ni_Co_Ba`, metastable in `v0` |
+| `NiFe2O4` (`mp-22684`) | `ferro_ref` (internal) | `FiM` | `FiM` | `0.082` | `0.9933` | `96.5%` | Passes internal criterion (tied with external hematite); ground state `mp-35596` dropped (`Unknown`) |
+| `CoFe2O4` (`mp-765860`) | `ferro_ref` (internal) | `FiM` | `FM` | `0.055` | `0.9867` | `94.9%` | Passes internal criterion only; metastable in `v0` |
+| `BaFe12O19` (`mp-554293`) | `ferro_ref` (internal) | `FiM` | `FM` | `0.055` | `0.9800` | `93.5%` | Passes internal criterion only; `caution_Ni_Co_Ba`, metastable in `v0` |
 | `CrO2` (`mp-21395`) | `ferro_ref` (internal) | `FM` | `FiM` | `0.001` | `0.7800` | `64.1%` | **Fails** (`< 90th` pctl.); ground states dropped (`Unknown`) |
 | `MgFe2O4` (`mp-608016`) | `discrepancy` (internal) | `FiM` | `AFM` | `0.000` | `0.7733` | `63.4%` | Experiment vs. MP DFT label mismatch |
 | `Fe2O3` (`mp-565814`) | `metastable` (internal) | `n/a` | `FM` | `0.071` | `0.9467` | `87.1%` | Ground-state $\alpha\text{-Fe}_2\text{O}_3$ dropped (`Unknown`) |
@@ -224,11 +232,11 @@ Retraining the 5 `A3 + RF` fold models reproduced `oof_rf_A3_ferro` to within `<
 | `CoO` (`mp-19079` et al.) | `afm_ref` (dropped) | `AFM` | `Unknown` | `0.000` | `—` | `—` | Absent from `v0` (`ordering=Unknown`), not scored |
 | `NiO` (`mp-19009`) | external `Unknown` | `AFM` | `Unknown` | `0.000` | `0.7733` | `63.4%` | Held-out fold excluding `Ni-O` |
 | `Cr2O3` (`mp-19399`) | external `Unknown` | `AFM` | `Unknown` | `0.000` | `0.7800` | `64.1%` | Held-out fold excluding `Cr-O` |
-| $\alpha\text{-Fe}_2\text{O}_3$ (`mp-19770`) | external `Unknown` | `AFM` *(weak FM > 260 K)* | `Unknown` | `0.000` | **`0.9933`** | **`98.3%`** | Held-out fold excluding `Fe-O`; high score driven by FM-skewed Fe oxides in MP |
+| $\alpha\text{-Fe}_2\text{O}_3$ (`mp-19770`) | external `Unknown` | `AFM` *(weak FM > 260 K)* | `Unknown` | `0.000` | **`0.9933`** | **`98.3%`** | Held-out fold excluding `Fe-O`; likely reflects `91.5%` FM+FiM skew among MP Fe oxides |
 | `TiO2` (`mp-390`) | external `Unknown` | `NM` | `Unknown` | `0.000` | `0.4000` | `40.9%` | `NM` control |
 
-- `5/6` `ferro_ref` oxides satisfy the pre-registered top-tier criterion (`>= 90th` percentile of `all` and strictly above the highest confirmed internal AFM `0.6533`), **but all `6/6` `ferro_ref` entries in `v0` are metastable ($E_{\text{hull}} > 0$)** — 4 have $E_{\text{hull}} = 0.055\text{–}0.085\text{ eV/atom}$, and 3 (`NiFe2O4`, `MnFe2O4`, `CrO2`) lost their ground-state polymorphs to `ordering=Unknown`.
-- **AFM reference takeaway:** both internal (`FeO`, `MnO`) and external (`NiO`, `Cr2O3`) antiferromagnets fall in the mid-range (`0.61–0.78`, `51st–64th` percentiles) rather than the low-score AFM tail, while hematite $\alpha\text{-Fe}_2\text{O}_3$ scores `0.9933` even with the entire `Fe-O` system held out from training.
+- **`5/6` vs. `2/6` with external hematite:** `5/6` `ferro_ref` oxides satisfy the pre-registered internal-AFM top-tier criterion (`>= 90th` percentile `0.960` of `all` and strictly above the highest confirmed internal AFM `0.6533`). However, **when external AFM references are included (`max = 0.9933`, hematite $\alpha\text{-Fe}_2\text{O}_3$), only `2/6` (`Fe3O4`, `MnFe2O4`) strictly exceed it and `1/6` (`NiFe2O4` at `0.9933`) is tied** — reference checks therefore do **not** establish `FM` vs. `AFM` discrimination. Moreover, **all `6/6` `ferro_ref` entries in `v0` are metastable ($E_{\text{hull}} > 0$)** — `4` have $E_{\text{hull}} = 0.055\text{–}0.085\text{ eV/atom}$, `3` (`NiFe2O4`, `MnFe2O4`, `CrO2`) lost their ground-state polymorphs to `ordering=Unknown`, and `CoO` is not scored (`ordering=Unknown`).
+- **AFM reference takeaway:** both internal (`FeO`, `MnO`) and external (`NiO`, `Cr2O3`) antiferromagnets fall in the mid-range (`0.61–0.78`, `51st–64th` percentiles) rather than the low-score AFM tail, while hematite $\alpha\text{-Fe}_2\text{O}_3$ scores `0.9933` even with the entire `Fe-O` system held out from training — a score that likely reflects the **`91.5%` (`1,562 / 1,707`) `FM+FiM` skew** among open-shell magnetic Fe oxides in MP.
 
 ### 5.4 Error Analysis & Descriptive Calibration (`results/error_analysis_cases.csv`, `error_by_mag_element.csv`, `calibration_summary.csv`)
 
@@ -243,7 +251,7 @@ Retraining the 5 `A3 + RF` fold models reproduced `oof_rf_A3_ferro` to within `<
 
 **Per-element `FM+FiM vs AFM` breakdown: Pooled OOF (`error_by_mag_element.csv`) vs. Strict `LOEO` (`structure_loeo_summary.csv`)**
 
-> **Important:** "Pooled OOF AUC" (as plotted in Fig. 2D) is computed over **overlapping `chemsys` subsets** where the element was still seen in other training `chemsys` — it **cannot** be compared directly to the global fold-mean (`0.7364`) or to strict `LOEO`, where the element is completely excluded from training. `afm_fp_rate = 1 − AFM recall` is evaluated at the descriptive base-rate rank cutoff (`bottom n_afm = 724` / `9.49%`, score threshold `0.4733`).
+> **Important:** "Pooled OOF AUC" (as plotted in Fig. 2D) is computed over **overlapping `chemsys` subsets** where the element was still seen in other training `chemsys` — it **cannot** be compared directly to the global fold-mean (`0.7364`) or to strict `LOEO`, where the element is completely excluded from training. **`afm_fp_rate = 1 − AFM recall`** is the fraction of true `AFM` entries in each element subset that score above the descriptive global base-rate rank cutoff (`bottom n_afm = 724` / `9.49%`, score threshold `0.4733`, not a calibrated probability threshold) — i.e., true `AFM` phases falsely predicted as `FM+FiM` at that operating point.
 
 | Element | `n_os_mag` (`n_afm`) | Pooled OOF AUC (`A3 RF`) | `afm_fp_rate` (at `n_afm` cutoff) | Strict LOEO AUC (`A3 RF`, 95% CI) | Strict LOEO AUC (`A1 RF`) |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -266,11 +274,11 @@ Retraining the 5 `A3 + RF` fold models reproduced `oof_rf_A3_ferro` to within `<
 ## 6. Scientific Caveats & Limitations
 
 1. **DFT-computed labels, not experimental ground truth:** target labels come from Materials Project DFT (`DB 2026.09.28`, `0 K`, ideal bulk crystal; susceptible to VASP FM-initialization bias). Experimental and DFT magnetic orderings can disagree (e.g., `MgFe2O4` `mp-608016`: experimental `FiM`, MP DFT `AFM`).
-2. **Strong `NM` separation vs. weak `FM+FiM` vs. `AFM` discrimination:** the high overall `ROC-AUC = 0.9419` is driven primarily by distinguishing magnetic phases from `NM`; among open-shell magnetic oxides (`AFM` = `9.49%`), `FM+FiM` vs. `AFM` separation remains substantially weaker (`0.7364` in `chemsys`-CV, `0.6905` in `LOEO`, `EF@5% = 1.82` vs. ceiling `10.54`).
+2. **Strong `FM+FiM` vs. `NM` separation vs. weak `FM+FiM` vs. `AFM` discrimination:** the high overall `ROC-AUC = 0.9419` is driven primarily by distinguishing `FM+FiM` from `NM`; among open-shell magnetic oxides (`AFM` = `9.49%`), `FM+FiM` vs. `AFM` separation remains substantially weaker (`0.7364` in `chemsys`-CV, `0.6905` in `LOEO`, bottom-$K$ `AFM` `EF = 0.97` at `1%` and `1.82–2.24` at `5%–20%` vs. ceiling `5.0–10.5`; with external hematite `0.9933` included, only `2/6` `ferro_ref` strictly exceed all AFM references).
 3. **Selection bias from `ordering = Unknown`:** missing site magnetic moments in MP drop `657` stable pure oxides entirely (including `NiO`, `Cr2O3`, `CoO`) and replace the ground state with a metastable polymorph in `302` others (such as $\text{Fe}_2\text{O}_3$). All `6/6` `ferro_ref` entries in `v0` have $E_{\text{hull}} > 0$.
 4. **Upper-bound 3D evaluation (`G`) & `MAG_CANDIDATES` scope:** MP structures are jointly relaxed with their magnetic state, so `A3` metrics represent an upper bound; for hypothetical compositions lacking DFT-relaxed structures, only composition-only `A1` (`M`) applies. Additionally, `MAG_CANDIDATES` (`42` elements) includes formally $d^0$ ions (e.g., $\text{Ti}^{4+}, \text{Nb}^{5+}, \text{Ta}^{5+}, \text{W}^{6+}, \text{Mo}^{6+}$) and `f-in-core` lanthanides (`MPRelaxSet`).
 5. **Leakage via extensive cell geometry (`E`) and symmetry (`S`):** `F1` and `F2` red flags triggered in `03` for `E` (`A7 RF = 0.7442`, `A8 RF = 0.7593` 5-fold mean) and `S` (`A4 RF = 0.6043`, `A5 LR`). Both `S` and `E` are excluded from the main model `A3`.
-6. **Retrospective nature of Top-50 shortlists:** high `Precision@50` (`0.94` for `clean`-only, `1.00` overall) sits on a score tie plateau (`18` `chemsys` at `1.0`, `52` at `>= 0.9867`) within an interpolation regime (`92–94%` cross-fold $d$-analogs), many `mp-12xxxxx` candidates are theoretical DFT structures, and `A3` does not significantly outperform `A1`.
+6. **Retrospective nature of Top-50 shortlists:** high `Precision@50` (`0.94` for `clean`-only, `1.00` overall) sits on a score tie plateau (`18` `chemsys` at `1.0`, `52` at `>= 0.9867`; intra-plateau `rank` reflects deterministic random tie-breaking with `seed = 42`) within an interpolation regime (`92–94%` cross-fold $d$-analogs), `27/50` overall and `18/50` `clean` candidates match the `mp-12xxxxx` theoretical-structure heuristic, and `A3` does not significantly outperform `A1`.
 7. **Uncalibrated scores & error heterogeneity:** `balanced RF` outputs are uncalibrated (`ECE = 0.1279` on `open_shell_mag_mask`), `35.2%` of all `AFM` entries are concentrated in the polymorph-ambiguous slice (`10.2%` of the subset), and pooled per-element AUC is not equivalent to strict `LOEO`.
 
 ---
@@ -353,3 +361,10 @@ The `main` branch tracks **`47` files** (~`18.5` MB):
   - query the MP `theoretical` flag via API to separate experimentally synthesized phases from theoretical `mp-12xxxxx` structures in Top-50;
   - additional sensitivity check excluding `label_ambiguous` (`n_distinct_orderings > 1`).
 - **Integration & software engineering:** harmonize a shared descriptor set with the companion piezoelectrics screening track, refactor reusable featurization and validation utilities from notebooks into `src/`, and update `README.md` with Stage 2 results.
+
+---
+
+## 9. References
+
+- Coey, J. M. D. (2010). *Magnetism and Magnetic Materials*. Cambridge University Press.
+- *CRC Handbook of Chemistry and Physics*. CRC Press (reference data for experimental magnetic orderings of inorganic oxides, e.g., $\text{MgFe}_2\text{O}_4$ and $\text{TiO}_2$).
